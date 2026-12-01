@@ -601,6 +601,8 @@ class DevelopmentFacade extends AbstractFacade implements DevelopmentFacadeInter
      *
      * @api
      *
+     * @deprecated Use {@link \Spryker\Zed\ModuleFinder\Business\ModuleFinderFacadeInterface::getProjectModules()} instead.
+     *
      * @param \Generated\Shared\Transfer\ModuleFilterTransfer|null $moduleFilterTransfer
      *
      * @return array<\Generated\Shared\Transfer\ModuleTransfer>
@@ -614,6 +616,8 @@ class DevelopmentFacade extends AbstractFacade implements DevelopmentFacadeInter
      * {@inheritDoc}
      *
      * @api
+     *
+     * @deprecated Use {@link \Spryker\Zed\ModuleFinder\Business\ModuleFinderFacadeInterface::getModules()} instead.
      *
      * @param \Generated\Shared\Transfer\ModuleFilterTransfer|null $moduleFilterTransfer
      *
@@ -630,6 +634,8 @@ class DevelopmentFacade extends AbstractFacade implements DevelopmentFacadeInter
      * @api
      *
      * @internal
+     *
+     * @deprecated Use {@link \Spryker\Zed\ModuleFinder\Business\ModuleFinderFacadeInterface::getPackages()} instead.
      *
      * @return array<\Generated\Shared\Transfer\PackageTransfer>
      */
