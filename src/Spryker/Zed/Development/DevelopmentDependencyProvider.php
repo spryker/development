@@ -81,6 +81,8 @@ class DevelopmentDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return \Spryker\Shared\Graph\GraphInterface
      */
     protected function getGraphPlugin()
