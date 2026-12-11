@@ -17,7 +17,7 @@ use Spryker\Zed\Development\DevelopmentConfig;
 use Symfony\Component\Process\Process;
 
 /**
- * @SuppressWarnings(PHPMD.ExitExpression)
+ * @SuppressWarnings("PHPMD.ExitExpression")
  */
 class ArchitectureSniffer implements ArchitectureSnifferInterface
 {
