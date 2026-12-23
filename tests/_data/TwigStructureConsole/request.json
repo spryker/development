@@ -1,0 +1,17 @@
+{
+    "schemaVersion": 1,
+    "templates": [
+        {
+            "id": "cart",
+            "source": "{% extends molecule('cart', '@SprykerShop:CartPage') %}\n{% block body %}{% set size = size + 1 %}{{ parent() }}{% endblock %}"
+        },
+        {
+            "id": "broken",
+            "source": "{% block body %}{{ [ }}{% endblock %}"
+        },
+        {
+            "id": "page",
+            "source": "{% block content %}\n    {% if isShown %}{% block notice %}{% endblock %}{% endif %}\n    {{ title ?? parent() }}\n    {{ block('summary') }}{{ block(name) }}\n    {% embed molecule('box') %}{% block inBox %}{{ label }}{% endblock %}{% endembed %}\n    {% block footer %}{% endblock %}\n{% endblock %}"
+        }
+    ]
+}

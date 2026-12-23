@@ -1,0 +1,19 @@
+#!/bin/bash
+set -e
+
+SCRIPT_PATH="${BASH_SOURCE[0]}"
+
+while [ -L "$SCRIPT_PATH" ]; do
+    SCRIPT_DIRECTORY="$(cd -P "$(dirname "$SCRIPT_PATH")" && pwd)"
+    SCRIPT_PATH="$(readlink "$SCRIPT_PATH")"
+    [[ "$SCRIPT_PATH" != /* ]] && SCRIPT_PATH="$SCRIPT_DIRECTORY/$SCRIPT_PATH"
+done
+
+MODULE_DIRECTORY="$(cd -P "$(dirname "$SCRIPT_PATH")/.." && pwd)"
+
+if ! node -e 'process.exit(process.features.typescript ? 0 : 1)' 2> /dev/null; then
+    echo "frontend-overrides failed. The command needs Node.js 24 or newer, and this shell has $(node --version 2> /dev/null || echo 'no node'). Run it in the cli container of the docker SDK (docker/sdk cli vendor/bin/frontend-overrides), or install Node.js 24." >&2
+    exit 1
+fi
+
+exec node "$MODULE_DIRECTORY/src/Spryker/Shared/Development/FrontendOverrides/overrides.mts" "$@"

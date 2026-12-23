@@ -216,6 +216,26 @@ use Spryker\Zed\Development\Business\SnifferConfiguration\Builder\SnifferConfigu
 use Spryker\Zed\Development\Business\SnifferConfiguration\ConfigurationReader\ConfigurationReader;
 use Spryker\Zed\Development\Business\SnifferConfiguration\ConfigurationReader\ConfigurationReaderInterface;
 use Spryker\Zed\Development\Business\Stability\StabilityCalculator;
+use Spryker\Zed\Development\Business\TwigStructure\Analyzer\TwigTemplateAnalyzer;
+use Spryker\Zed\Development\Business\TwigStructure\Analyzer\TwigTemplateAnalyzerInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Expander\TwigBlockStructureExpander;
+use Spryker\Zed\Development\Business\TwigStructure\Expander\TwigBlockStructureExpanderInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Expander\TwigExtendsTemplateExpander;
+use Spryker\Zed\Development\Business\TwigStructure\Expander\TwigExtendsTemplateExpanderInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Reader\TwigExtendsTagReader;
+use Spryker\Zed\Development\Business\TwigStructure\Reader\TwigExtendsTagReaderInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Reader\TwigTemplateStructureReader;
+use Spryker\Zed\Development\Business\TwigStructure\Reader\TwigTemplateStructureReaderInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigFunctionCallMatcher;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigFunctionCallMatcherInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigLiteralArgumentReader;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigLiteralArgumentReaderInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigStructuralTagScopeUpdater;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigStructuralTagScopeUpdaterInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigTokenScanner;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigTokenScannerInterface;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigVariableReader;
+use Spryker\Zed\Development\Business\TwigStructure\Scanner\TwigVariableReaderInterface;
 use Spryker\Zed\Development\Dependency\Facade\DevelopmentToModuleFinderFacadeInterface;
 use Spryker\Zed\Development\DevelopmentDependencyProvider;
 use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
@@ -223,6 +243,10 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\Finder as SymfonyFinder;
 use Symfony\Component\Yaml\Parser;
+use Twig\Environment;
+use Twig\Lexer;
+use Twig\Loader\ArrayLoader;
+use Twig\Loader\LoaderInterface;
 
 /**
  * @method \Spryker\Zed\Development\DevelopmentConfig getConfig()
@@ -2053,5 +2077,81 @@ class DevelopmentBusinessFactory extends AbstractBusinessFactory
     public function createNameNormalizer(): NameNormalizerInterface
     {
         return new NameNormalizer();
+    }
+
+    public function createTwigTemplateStructureReader(): TwigTemplateStructureReaderInterface
+    {
+        return new TwigTemplateStructureReader($this->createTwigTemplateAnalyzer());
+    }
+
+    public function createTwigTemplateAnalyzer(): TwigTemplateAnalyzerInterface
+    {
+        return new TwigTemplateAnalyzer(
+            $this->createTwigBlockStructureExpander(),
+            $this->createTwigExtendsTemplateExpander(),
+        );
+    }
+
+    public function createTwigBlockStructureExpander(): TwigBlockStructureExpanderInterface
+    {
+        return new TwigBlockStructureExpander(
+            $this->createTwigLexer(),
+            $this->createTwigTokenScanner(),
+        );
+    }
+
+    public function createTwigTokenScanner(): TwigTokenScannerInterface
+    {
+        return new TwigTokenScanner(
+            $this->createTwigStructuralTagScopeUpdater(),
+            $this->createTwigLiteralArgumentReader(),
+            $this->createTwigFunctionCallMatcher(),
+            $this->createTwigVariableReader(),
+        );
+    }
+
+    public function createTwigStructuralTagScopeUpdater(): TwigStructuralTagScopeUpdaterInterface
+    {
+        return new TwigStructuralTagScopeUpdater();
+    }
+
+    public function createTwigLiteralArgumentReader(): TwigLiteralArgumentReaderInterface
+    {
+        return new TwigLiteralArgumentReader();
+    }
+
+    public function createTwigFunctionCallMatcher(): TwigFunctionCallMatcherInterface
+    {
+        return new TwigFunctionCallMatcher();
+    }
+
+    public function createTwigVariableReader(): TwigVariableReaderInterface
+    {
+        return new TwigVariableReader();
+    }
+
+    public function createTwigExtendsTemplateExpander(): TwigExtendsTemplateExpanderInterface
+    {
+        return new TwigExtendsTemplateExpander($this->createTwigExtendsTagReader());
+    }
+
+    public function createTwigExtendsTagReader(): TwigExtendsTagReaderInterface
+    {
+        return new TwigExtendsTagReader($this->createTwigLexer());
+    }
+
+    public function createTwigLexer(): Lexer
+    {
+        return new Lexer($this->createTwigEnvironment());
+    }
+
+    public function createTwigEnvironment(): Environment
+    {
+        return new Environment($this->createTwigArrayLoader());
+    }
+
+    public function createTwigArrayLoader(): LoaderInterface
+    {
+        return new ArrayLoader();
     }
 }

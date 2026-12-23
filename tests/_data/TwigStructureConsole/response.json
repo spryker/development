@@ -1,0 +1,104 @@
+{
+    "schemaVersion": 1,
+    "templates": [
+        {
+            "id": "cart",
+            "extendsTemplate": "@SprykerShop:CartPage/components/molecules/cart/cart.twig",
+            "extendsNamespace": "SprykerShop",
+            "blocks": [
+                {
+                    "name": "body",
+                    "firstLine": 2,
+                    "lastLine": 2,
+                    "parentBlock": null,
+                    "scope": "template",
+                    "embedded": false,
+                    "declaredConditionally": false,
+                    "callsParent": true,
+                    "callsParentConditionally": false,
+                    "callsBlockFunction": [],
+                    "readsVariables": ["size"]
+                }
+            ],
+            "assignments": [
+                {
+                    "variable": "size",
+                    "firstLine": 2,
+                    "lastLine": 2,
+                    "parentBlock": "body",
+                    "readsItself": true
+                }
+            ],
+            "error": null
+        },
+        {
+            "id": "broken",
+            "extendsTemplate": null,
+            "extendsNamespace": null,
+            "blocks": [],
+            "assignments": [],
+            "error": "Template \"broken\" cannot be tokenised: Unclosed \"[\" in \"broken\" at line 1. Fix the Twig syntax of that template; no blocks are reported for it until it tokenises."
+        },
+        {
+            "id": "page",
+            "extendsTemplate": null,
+            "extendsNamespace": null,
+            "blocks": [
+                {
+                    "name": "content",
+                    "firstLine": 1,
+                    "lastLine": 7,
+                    "parentBlock": null,
+                    "scope": "template",
+                    "embedded": false,
+                    "declaredConditionally": false,
+                    "callsParent": false,
+                    "callsParentConditionally": true,
+                    "callsBlockFunction": ["summary", null],
+                    "readsVariables": ["isShown", "title", "name", "label"]
+                },
+                {
+                    "name": "notice",
+                    "firstLine": 2,
+                    "lastLine": 2,
+                    "parentBlock": "content",
+                    "scope": "template",
+                    "embedded": false,
+                    "declaredConditionally": true,
+                    "callsParent": false,
+                    "callsParentConditionally": false,
+                    "callsBlockFunction": [],
+                    "readsVariables": []
+                },
+                {
+                    "name": "inBox",
+                    "firstLine": 5,
+                    "lastLine": 5,
+                    "parentBlock": "content",
+                    "scope": "embed",
+                    "embedded": true,
+                    "declaredConditionally": false,
+                    "callsParent": false,
+                    "callsParentConditionally": false,
+                    "callsBlockFunction": [],
+                    "readsVariables": []
+                },
+                {
+                    "name": "footer",
+                    "firstLine": 6,
+                    "lastLine": 6,
+                    "parentBlock": "content",
+                    "scope": "template",
+                    "embedded": false,
+                    "declaredConditionally": false,
+                    "callsParent": false,
+                    "callsParentConditionally": false,
+                    "callsBlockFunction": [],
+                    "readsVariables": []
+                }
+            ],
+            "assignments": [],
+            "error": null
+        }
+    ]
+}

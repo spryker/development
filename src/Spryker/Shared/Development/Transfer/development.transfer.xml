@@ -196,4 +196,51 @@
         <property name="source" type="string"/>
     </transfer>
 
+    <transfer name="TwigTemplateStructureCriteria" strict="true">
+        <property name="twigTemplateStructureConditions" type="TwigTemplateStructureConditions"/>
+    </transfer>
+
+    <transfer name="TwigTemplateStructureConditions" strict="true">
+        <property name="twigTemplateSources" type="TwigTemplateSource[]" singular="twigTemplateSource"/>
+    </transfer>
+
+    <transfer name="TwigTemplateSource" strict="true">
+        <property name="id" type="string"/>
+        <property name="source" type="string"/>
+    </transfer>
+
+    <transfer name="TwigTemplateStructureCollection" strict="true">
+        <property name="twigTemplateStructures" type="TwigTemplateStructure[]" singular="twigTemplateStructure"/>
+    </transfer>
+
+    <transfer name="TwigTemplateStructure" strict="true">
+        <property name="id" type="string"/>
+        <property name="extendsTemplate" type="string"/>
+        <property name="extendsNamespace" type="string"/>
+        <property name="twigBlocks" type="TwigBlock[]" singular="twigBlock"/>
+        <property name="twigAssignments" type="TwigAssignment[]" singular="twigAssignment"/>
+        <property name="error" type="string"/>
+    </transfer>
+
+    <transfer name="TwigBlock" strict="true">
+        <property name="name" type="string"/>
+        <property name="firstLine" type="int"/>
+        <property name="lastLine" type="int"/>
+        <property name="enclosingBlockName" type="string"/>
+        <property name="embeddingTagName" type="string"/>
+        <property name="isDeclaredConditionally" type="bool"/>
+        <property name="isParentCalled" type="bool"/>
+        <property name="isParentCalledConditionally" type="bool"/>
+        <property name="calledBlockNames" type="array" singular="calledBlockName"/>
+        <property name="readVariableNames" type="string[]" singular="readVariableName"/>
+    </transfer>
+
+    <transfer name="TwigAssignment" strict="true">
+        <property name="variableName" type="string"/>
+        <property name="firstLine" type="int"/>
+        <property name="lastLine" type="int"/>
+        <property name="enclosingBlockName" type="string"/>
+        <property name="isOwnVariableRead" type="bool"/>
+    </transfer>
+
 </transfers>

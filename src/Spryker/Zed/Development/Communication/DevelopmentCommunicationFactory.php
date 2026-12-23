@@ -10,8 +10,13 @@ namespace Spryker\Zed\Development\Communication;
 use Generated\Shared\Transfer\ModuleTransfer;
 use Spryker\Zed\Development\Business\Normalizer\NameNormalizer;
 use Spryker\Zed\Development\Business\Normalizer\NameNormalizerInterface;
+use Spryker\Zed\Development\Communication\Console\TwigStructureConsole;
+use Spryker\Zed\Development\Communication\Encoder\TwigStructureResponseEncoder;
+use Spryker\Zed\Development\Communication\Encoder\TwigStructureResponseEncoderInterface;
 use Spryker\Zed\Development\Communication\Form\BundlesFormType;
 use Spryker\Zed\Development\Communication\Form\DataProvider\BundleFormDataProvider;
+use Spryker\Zed\Development\Communication\Reader\TwigStructureRequestReader;
+use Spryker\Zed\Development\Communication\Reader\TwigStructureRequestReaderInterface;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -51,5 +56,15 @@ class DevelopmentCommunicationFactory extends AbstractCommunicationFactory
     public function createNameNormalizer(): NameNormalizerInterface
     {
         return new NameNormalizer();
+    }
+
+    public function createTwigStructureRequestReader(): TwigStructureRequestReaderInterface
+    {
+        return new TwigStructureRequestReader(TwigStructureConsole::SCHEMA_VERSION);
+    }
+
+    public function createTwigStructureResponseEncoder(): TwigStructureResponseEncoderInterface
+    {
+        return new TwigStructureResponseEncoder(TwigStructureConsole::SCHEMA_VERSION);
     }
 }
